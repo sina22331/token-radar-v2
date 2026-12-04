@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar v2 — pre-token protocols ranked by implied value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<a class="skip" href="#board">Skip to the board</a>
+<header class="top">
+  <div class="brand"><span class="pulse" aria-hidden="true"></span>
+    <div><h1>TOKEN RADAR <span class="v">v2 · radar-4</span></h1>
+    <p class="sub">Pre-token protocols, ranked by what a launch would be worth — fitted, validated, costed.</p></div>
+  </div>
+  <div class="meta" id="meta"></div>
+</header>
+
+<section class="strip" id="strip" aria-label="Integrity strip"></section>
+
+<section class="method" id="method">
+  <h2>How this board is built — read this before trusting a rank</h2>
+  <p><strong>Value curve.</strong> Each protocol's fitted multiple (market-cap / TVL) is a hierarchical blend, in log space, of its own category's priced peers, its economic family's anchor category, and the global median of the 128 priced peers — so one noisy peer cannot set a rank. A winsorised log-log regression tilts the multiple down as TVL grows (fitted size slope shown below). <strong>Launch odds</strong> come from the protocol's own category: the share of protocols in that category that already record a token, shrunk toward the global rate and decayed with the years it has run with no token. Implied value is an expected value: TVL × fitted multiple × growth × maturity × breadth × launch odds.</p>
+  <p><strong>Validation.</strong> The curve is fitted and checked on <em>two</em> held-out sets — a hash-fold split by slug and a walk-forward split by first-tracked date — and reported next to a naive global-median baseline. A 200-resample bootstrap gives every row a P10–P90 value range. A placebo run (multiples shuffled across peers, same folds) collapses the signal, which is what a real signal should do. <strong>Coverage:</strong> all 758 protocols are accounted for — 250 pre-token rows on this board (the whole 40-protocol watchlist plus every pre-token protocol below the $50M floor), 92 above-floor wrapped / staked / bridged products accounted for but not ranked as launches, and 416 token-recorded protocols set aside below. “Records no token” is DefiLlama's record, never proof a protocol has none.</p>
+</section>
+
+<section class="controls" aria-label="Board controls">
+  <label>Search <input id="q" type="search" placeholder="name or slug…" autocomplete="off"></label>
+  <label>Category <select id="cat"><option value="">All categories</option></select></label>
+  <label>Sort <select id="sort">
+    <option value="implied">Implied value ↓</option>
+    <option value="tvl">TVL ↓</option>
+    <option value="odds">Launch odds ↓</option>
+    <option value="readiness">Readiness ↓</option>
+    <option value="growth">7-day growth ↓</option>
+  </select></label>
+  <label>Farm tier <select id="tier">
+    <option value="0">$100 capital</option>
+    <option value="1" selected>$1,000 capital</option>
+    <option value="2">$10,000 capital</option>
+  </select></label>
+  <label class="check"><input id="watch" type="checkbox"> Watchlist only (40)</label>
+  <span class="count" id="count"></span>
+</section>
+
+<main id="board" tabindex="-1">
+  <table id="tbl">
+    <thead><tr>
+      <th>#</th><th>Protocol</th><th>Category</th><th>TVL</th><th>7d</th><th>Age</th>
+      <th>Fit ×</th><th>Odds</th><th>Implied value (P10–P90)</th><th>Farm verdict</th>
+    </tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <p class="hint">Click any row for its detail view: comparables, model breakdown and the costed farm plan.</p>
+</main>
+
+<section class="detail" id="detail" aria-label="Protocol detail"></section>
+
+<section class="live" id="live" aria-label="Token-recorded protocols set aside"></section>
+
+<section class="coverage" id="coverage" aria-label="Coverage accounting"></section>
+
+<footer>
+  <p>Farm economics (stated assumptions, not promises): gas $1.80/action on Ethereum, $0.30 elsewhere; capital at 4% APY; 26-week campaign; airdrop pool assumed 8% of implied value split over ~4,000 farmers. Net $/hour = expected value per hour minus cost per hour. Implied values are this entry's own claim, never make.fun's; a launch is not predicted and no token is promised. Data: sealed DefiLlama snapshot, see board header. No network requests: this page renders from its own data file only.</p>
+</footer>
+<script src="../data.js"></script>
+<script src="validation.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
